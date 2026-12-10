@@ -69,7 +69,7 @@ const PatientForm = () => {
                     fieldType={FormFieldType.INPUT}
                     control={form.control}
                     name="email"
-                    label="Email Address"
+                    label="Email"
                     placeholder="john.doe@example.com"
                     iconSrc="/assets/icons/email.svg"
                     iconAlt="email"
