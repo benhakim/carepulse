@@ -48,6 +48,16 @@ declare type CreateAppointmentParams = {
   note: string | undefined;
 };
 
+declare interface Appointment {
+  id: string;
+  patient: string;
+  primaryPhysician: string;
+  reason: string;
+  schedule: Date;
+  status: Status;
+  note: string | undefined;
+}
+
 declare type UpdateAppointmentParams = {
   appointmentId: string;
   userId: string;

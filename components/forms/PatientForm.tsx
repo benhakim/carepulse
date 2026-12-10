@@ -3,8 +3,6 @@
 import { z } from "zod";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useForm } from "react-hook-form";
-import { Button } from "@/components/ui/button";
-
 
 import { Form } from "@/components/ui/form";
 import CustomFormField from "../CustomFormField";
@@ -71,7 +69,7 @@ const PatientForm = () => {
                     fieldType={FormFieldType.INPUT}
                     control={form.control}
                     name="email"
-                    label="Email"
+                    label="Email Address"
                     placeholder="john.doe@example.com"
                     iconSrc="/assets/icons/email.svg"
                     iconAlt="email"
@@ -82,9 +80,10 @@ const PatientForm = () => {
                     name="phone"
                     label="Phone Number"
                     placeholder="(123) 456-7890"
+                    iconSrc="/assets/icons/phone.svg"
+                    iconAlt="phone"
                 />
 
-                
                 <SubmitButton isLoading={isLoading}>
                     Get Started
                 </SubmitButton>

@@ -22,6 +22,16 @@ export const createUser = async (user: CreateUserParams) => {
             Query.equal('email', [user.email])
         ]);
         return existingUser.users[0];
+    }
+    throw error;
 }
 }
-}
+export const getUser = async (userId: string) => {
+    try {
+        const user = await users.get(userId);
+        return parseStringify(user);
+    } catch (error) {
+        console.error(error);
+        throw new Error("Failed to fetch user");
+    }
+};

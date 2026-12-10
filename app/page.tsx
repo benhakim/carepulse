@@ -1,5 +1,4 @@
 import Image from "next/image";
-import {Button} from "@/components/ui/button";
 import PatientForm from "@/components/forms/PatientForm";
 import Link from "next/link";
 
@@ -12,7 +11,7 @@ export default function Home() {
   className="mb-12 h-10 w-fit"/>
       <PatientForm />
       <div className="text-14-regular mt-20 flex justify-between">
-   <p className="justify-items-end text-dark-600 xl: text-left">
+   <p className="justify-items-end text-dark-600 xl:text-left">
      © 2026 CarePulse.
    </p>
         <Link href="/?admin=true" className="text-gray-500">Admin</Link>
