@@ -7,7 +7,9 @@ import { Form } from "@/components/ui/form";
 import CustomFormField from "../CustomFormField";
 import SubmitButton from "../SubmitButton";
 import { useState } from "react";
-import { RegisterFormValidation } from "@/lib/validation";
+import { UserFormValidation} from "@/lib/validation";
+import { useRouter } from "next/navigation";
+import { createUser } from "@/lib/actions/patient.actions";
 import { FormFieldType } from "./PatientForm";
 
 import { GenderOptions } from "@/constants";
@@ -15,16 +17,21 @@ import { RadioGroup, RadioGroupItem } from "../ui/radio-group";
 
 const RegisterForm = ({ user }: { user: User }) => {
     const [isLoading, setIsLoading] = useState(false);
-    const form = useForm<z.infer<typeof RegisterFormValidation>>({
-        resolver: zodResolver(RegisterFormValidation),
+    const router = useRouter();
+
+    const form = useForm<z.infer<typeof UserFormValidation>>({
+        resolver: zodResolver(UserFormValidation ),
         defaultValues: {
+            name: user?.name || "",
+            email: user?.email || "",
+            phone: user?.phone || "",
             birthDate: undefined as any,
             gender: ""
         },
     })
-    async function onSubmit({birthDate, gender}: z.infer<typeof RegisterFormValidation>) {
+    async function onSubmit({name, email, phone, birthDate, gender}: z.infer<typeof UserFormValidation>) {
         setIsLoading(true);
-        console.log("Registration data:", { birthDate, gender, userId: user?.$id });
+        console.log("Registration data:", { name, email, phone, birthDate, gender, userId: user?.$id });
         setIsLoading(false);
     }
 
@@ -43,6 +50,37 @@ const RegisterForm = ({ user }: { user: User }) => {
                      </div>
                 </section>
                 <CustomFormField
+                    fieldType={FormFieldType.INPUT}
+                    control={form.control}
+                    name="name"
+                    label="Full Name"
+                    placeholder="John Doe"
+                    iconSrc="/assets/icons/user.svg"
+                    iconAlt="user"
+                />
+              <div className="flex flex-col gap-6 xl:flex-row">
+               <CustomFormField
+                    fieldType={FormFieldType.INPUT}
+                    control={form.control}
+                    name="email"
+                    label="Email Address"
+                    placeholder="john.doe@example.com"
+                    iconSrc="/assets/icons/email.svg"
+                    iconAlt="email"
+                />
+                <CustomFormField
+                    fieldType={FormFieldType.PHONE_INPUT}
+                    control={form.control}
+                    name="phone"
+                    label="Phone Number"
+                    placeholder="(123) 456-7890"
+                    iconSrc="/assets/icons/phone.svg"
+                    iconAlt="phone"
+                />
+              </div>
+
+              <div className="flex flex-col gap-6 xl:flex-row">
+               <CustomFormField
                     fieldType={FormFieldType.DATE_PICKER}
                     control={form.control}
                     name="birthDate"
@@ -68,6 +106,8 @@ const RegisterForm = ({ user }: { user: User }) => {
                         </RadioGroup>
                     )}
                 />
+              </div>
+
                 <SubmitButton isLoading={isLoading}>
                     Get Started
                 </SubmitButton>
